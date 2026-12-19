@@ -3,7 +3,9 @@
 // Selected work. Metrics are from Rohit's resume (PORTFOLIO_TRACKER.md §8).
 // Product visuals are Rohit's own designs from /public.
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Mark, Reveal } from "./kit";
 
@@ -30,9 +32,85 @@ const archinzaMetrics = [
   { v: "~90%", l: "faster onboarding" },
   { v: "2.5×", l: "activation" },
   { v: "+40%", l: "search success" },
-  { v: "−60%", l: "time to discovery" },
-  { v: "+30%", l: "lead → signup" },
 ];
+
+const archinzaSlides = [
+  {
+    src: "/work/archinza-project-owners.png",
+    label: "For homeowners",
+    alt: "A homeowner on her phone, asking Archinza on WhatsApp for planter brands and getting recommendations",
+  },
+  {
+    src: "/work/archinza-professionals.png",
+    label: "For professionals",
+    alt: "A designer with material samples, using Archinza to find sustainable materials, courses, events and jobs",
+  },
+  {
+    src: "/work/archinza-businesses.png",
+    label: "For businesses",
+    alt: "A furniture maker checking his Archinza business profile and how many architects viewed it",
+  },
+];
+
+const ArchinzaCarousel = () => {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % archinzaSlides.length), 4500);
+    return () => clearTimeout(t);
+  }, [i, paused]);
+
+  const slide = archinzaSlides[i];
+
+  return (
+    <div
+      className="flex flex-col lg:-mr-10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="relative min-h-[340px] flex-1 md:min-h-[520px]">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slide.src}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={i === 0}
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              className="object-contain"
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-5 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Archinza screens">
+        {archinzaSlides.map((s, n) => (
+          <button
+            key={s.src}
+            type="button"
+            role="tab"
+            aria-selected={n === i}
+            onClick={() => setI(n)}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              n === i ? "bg-ink text-white" : "bg-white/60 text-ink/70 hover:bg-white"
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Archinza = () => (
   <article className="overflow-hidden rounded-[36px] bg-archinza">
@@ -46,7 +124,16 @@ const Archinza = () => (
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-brand"
           >
-            Visit archinza.com
+            archinza.com
+            <ArrowUpRight size={12} />
+          </a>
+          <a
+            href="https://business.archinza.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-brand"
+          >
+            business.archinza.com
             <ArrowUpRight size={12} />
           </a>
         </div>
@@ -75,18 +162,10 @@ const Archinza = () => (
         </div>
       </div>
 
-      <div className="relative min-h-[380px] md:min-h-[560px] lg:-mr-10">
-        <Image
-          src="/work/archinza-project-owners.png"
-          alt="A homeowner on her phone, asking Archinza on WhatsApp for planter brands and getting recommendations"
-          fill
-          sizes="(min-width: 1024px) 45vw, 90vw"
-          className="object-contain"
-        />
-      </div>
+      <ArchinzaCarousel />
     </div>
 
-    <div className="grid grid-cols-2 gap-px bg-ink/10 md:grid-cols-4 lg:grid-cols-7">
+    <div className="grid grid-cols-2 gap-px bg-ink/10 md:grid-cols-4 lg:grid-cols-5">
       {archinzaMetrics.map((m) => (
         <div key={m.l} className={`p-6 md:p-7 ${"big" in m ? "bg-white/55" : "bg-archinza"}`}>
           <div className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{m.v}</div>

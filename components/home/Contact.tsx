@@ -7,9 +7,8 @@ import { motion } from "framer-motion";
 import { contact } from "@/data/profile";
 
 const replies = [
-  { label: "Book a 20-min call", href: contact.bookCall, primary: true },
+  { label: "Message me on LinkedIn", href: contact.linkedin, primary: true },
   { label: "Email me", href: `mailto:${contact.email}` },
-  { label: "LinkedIn", href: contact.linkedin },
   { label: "Download resume", href: contact.resume },
 ];
 
@@ -66,6 +65,7 @@ const Contact = () => (
             <a
               key={r.label}
               href={r.href}
+              {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={`rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                 r.primary
                   ? "bg-brand text-white hover:bg-ink"

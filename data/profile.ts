@@ -1,10 +1,10 @@
 // Single source of truth for Rohit's contact links + headline metrics.
-// TODO(Rohit): replace the "#" placeholders with real links.
+// bookCall is unused for now (call button removed Dec 2026).
 
 export const contact = {
-  email: "hello@example.com", // TODO: real email
-  linkedin: "#", // TODO: LinkedIn URL
-  resume: "#", // TODO: put resume PDF in /public and link it, e.g. "/Rohit-Kakkar-Resume.pdf"
+  email: "rohit.kakkar.1996@gmail.com",
+  linkedin: "https://www.linkedin.com/in/rohit-kakkar-251458129/",
+  resume: "/Rohit-Kakkar-Resume.pdf",
   bookCall: "#", // TODO: Calendly / Cal.com link
 };
 
