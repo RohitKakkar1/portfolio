@@ -37,7 +37,7 @@ const MobileShowcaseComponent: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-8 py-16 flex-row">
                           
-<h1 className="text-4xl font-bold mb-6 text-black text-center">Here's what you can do</h1>
+<h1 className="text-4xl font-bold mb-6 text-black text-center">Here&apos;s what you can do</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {sections.map((section) => (

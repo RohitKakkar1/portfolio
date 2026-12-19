@@ -42,7 +42,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
           Archinza Changelog
         </h2>
         <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-2lg">
-          The Changelog keeps users informed about all updates, new features, and improvements made to the Archinza platform. It's a transparent way to track how Archinza evolves over time.
+          The Changelog keeps users informed about all updates, new features, and improvements made to the Archinza platform. It&apos;s a transparent way to track how Archinza evolves over time.
         </p>
       </div>
 
