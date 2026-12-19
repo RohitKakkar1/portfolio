@@ -14,7 +14,7 @@ import {
 const stats = [
   { stat: "[X]", label: "People mentored" },
   { stat: "[X]", label: "Workshops / talks" },
-  { stat: "140k", label: "Community taught" },
+  { stat: "130k+", label: "Community taught" },
 ];
 
 const offerings = [
@@ -39,17 +39,17 @@ const Educator = () => {
   return (
     <section
       id="educator"
-      className="flex w-full justify-center px-4 py-6 md:px-6 md:py-10"
+      className="flex w-full justify-center px-6 py-20 md:px-10 md:py-28"
     >
-      <div className="w-full max-w-7xl">
+      <div className="w-full max-w-6xl">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-black-100 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white">
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-paper">
             <GraduationCap size={14} /> The Educator
           </span>
-          <h2 className="heading mt-4 text-2xl text-black-100 md:text-3xl lg:text-4xl">
-            I teach what I&apos;ve <span className="text-purple">lived.</span>
+          <h2 className="font-display font-medium tracking-tight mt-4 text-2xl text-ink md:text-3xl lg:text-4xl">
+            I teach what I&apos;ve <span className="text-brand">lived.</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-neutral-600 md:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-ink-soft md:text-base">
             I mentor students and professionals — especially those crossing from
             architecture into design, product, and building with code & AI. If
             you&apos;re figuring out your next step, I&apos;d love to help.
@@ -60,10 +60,10 @@ const Educator = () => {
         <div className="mx-auto mt-8 flex max-w-xl flex-wrap justify-center gap-x-10 gap-y-4 border-y border-black/10 py-6 text-center">
           {stats.map((m) => (
             <div key={m.label}>
-              <div className="text-2xl font-bold text-black-100 md:text-3xl">
+              <div className="text-2xl font-bold text-ink md:text-3xl">
                 {m.stat}
               </div>
-              <div className="text-xs text-neutral-600 md:text-sm">{m.label}</div>
+              <div className="text-xs text-ink-soft md:text-sm">{m.label}</div>
             </div>
           ))}
         </div>
@@ -79,15 +79,15 @@ const Educator = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-2xl border border-black/5 bg-gray-100 p-6"
+                className="rounded-2xl border border-black/5 bg-paper-200 p-6"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-black-100 text-white">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-paper">
                   <Icon size={22} />
                 </div>
-                <h3 className="text-lg font-semibold text-black-100">
+                <h3 className="text-lg font-semibold text-ink">
                   {o.title}
                 </h3>
-                <p className="mt-2 text-sm text-neutral-600">{o.text}</p>
+                <p className="mt-2 text-sm text-ink-soft">{o.text}</p>
               </motion.div>
             );
           })}
@@ -97,7 +97,7 @@ const Educator = () => {
         <div className="mt-10 text-center">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-black-100 px-6 py-3 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5"
           >
             Reach out for mentorship <ArrowUpRight size={18} />
           </a>

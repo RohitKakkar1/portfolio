@@ -42,6 +42,14 @@ const config = {
           "100": "#E4ECFF",
         },
         purple: "#CBACF9",
+        // Homepage palette (2026-12) — taken from Rohit's own product visuals
+        paper: { DEFAULT: "#FFFFFF", 200: "#F4F4F1", 300: "#E9E9E4" },
+        ink: { DEFAULT: "#121212", soft: "#55555A", faint: "#8C8C92" },
+        brand: { DEFAULT: "#6D17CE", soft: "#EFE4FB" }, // his dashed-connector purple
+        mark: "#FFE45C", // highlighter
+        archinza: "#CFE7DD",
+        jio: { DEFAULT: "#4A0710", mustard: "#E8B55E" },
+        av: "#1F2660",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -75,6 +83,10 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

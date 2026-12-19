@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Outfit } from "next/font/google";
 
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 
-const inter = Inter({ subsets: ["latin"] });
+// Outfit = closest free (OFL) lookalike to Google's Product Sans, which is
+// proprietary and can't be self-hosted. Used for headings and body.
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
-  title: "Rohit Kakkar",
-  description: "My Journey to Design",
+  title: "Rohit Kakkar — Head of Product",
+  description:
+    "In the age of AI, anyone can build a product. The real game is getting people to keep using it. Rohit Kakkar, Head of Product at Archinza.",
 };
 
 export default function RootLayout({
@@ -21,7 +27,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/jsm-logo.png" sizes="any" />
       </head>
-      <body className={inter.className}>
+      <body className={`${outfit.className} ${outfit.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
